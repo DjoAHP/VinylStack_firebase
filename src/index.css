@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 213 40% 14%;
+    --foreground: 39 100% 91%;
+
+    --card: 210 35% 18%;
+    --card-foreground: 39 100% 91%;
+
+    --popover: 210 35% 16%;
+    --popover-foreground: 39 100% 91%;
+
+    --primary: 39 100% 91%;
+    --primary-foreground: 213 40% 14%;
+
+    --secondary: 210 30% 24%;
+    --secondary-foreground: 39 100% 91%;
+
+    --muted: 210 25% 22%;
+    --muted-foreground: 210 15% 55%;
+
+    --accent: 39 80% 65%;
+    --accent-foreground: 213 40% 14%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 28%;
+    --input: 210 20% 25%;
+    --ring: 39 100% 91%;
+
+    --radius: 0.75rem;
+
+    --gradient-bg: linear-gradient(135deg, hsl(213 40% 14%), hsl(207 38% 22%));
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 20px rgba(255, 242, 209, 0.08);
+
+    --sidebar-background: 213 40% 12%;
+    --sidebar-foreground: 39 100% 91%;
+    --sidebar-primary: 39 100% 91%;
+    --sidebar-primary-foreground: 213 40% 14%;
+    --sidebar-accent: 210 30% 20%;
+    --sidebar-accent-foreground: 39 100% 91%;
+    --sidebar-border: 210 20% 25%;
+    --sidebar-ring: 39 100% 91%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glow-hover {
+    transition: box-shadow 0.3s ease;
+  }
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(39 100% 91%), hsl(39 80% 65%));
+  }
+}
